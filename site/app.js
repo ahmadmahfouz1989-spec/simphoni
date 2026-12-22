@@ -172,7 +172,6 @@ function about() {
       <p><span lang="en" dir="ltr">Sįmagination</span> مدوّنة نصوصٍ نثريّة قصيرة بالعربيّة، يكتبها Si منذ ${full(first.date)}.</p>
       <p>أغلبها رسائل إلى مخاطَبٍ لا اسم له، «عزيزي»، تكتب عن الفقد والتعب والحرب والأم والوحدة، بلغةٍ تقترب من الشعر وتستعير أحياناً سطراً بالمحكيّة.</p>
       <p>«أكتبُ كي لا يفترس الزهايمر عقلي… أكتبُ لأنّني لا أُجيدُ الصّراخ».</p>
-      <p class="small" style="font-family:var(--ui)">هذا الموقع إعادة ترتيبٍ للمدوّنة الأصليّة على <a class="link" href="https://simph0ni.wordpress.com/">ووردبريس</a>، بالنصوص والتواريخ نفسها.</p>
     </div>
     <div class="facts">
       <div class="fact"><b>${n(posts.length)}</b><span>نصّاً منشوراً</span></div>
