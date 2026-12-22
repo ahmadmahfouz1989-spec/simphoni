@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sįmagination</title>
+<meta name="claude:search" content="An Arabic literary website of short prose-poem letters and stories, written right to left. Readers browse four themed collections, a dated archive by year, rotating lines from the texts, and a quiet reading view with adjustable type. It looks like a night window with a moon over rooftops, in deep wine and rose tones, like a personal journal or literary blog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Sįmagination — الرئيسية"><span lang="en" dir="ltr">Sįmagination</span></a>
+  <nav class="scroll" aria-label="الأقسام">
+    <a href="#letters">رسائل</a>
+    <a href="#war">زمن الحرب</a>
+    <a href="#stories">حكايات</a>
+    <a href="#thoughts">تأمّلات</a>
+    <a href="#archive">الأرشيف</a>
+    <a href="#about">عن المدوّنة</a>
+  </nav>
+  <button id="rand" class="ghost" type="button" title="افتح نصّاً عشوائياً">نصٌّ عشوائي</button>
+</header>
+
+<main id="app"><p class="wait band">جارٍ تحميل النصوص…</p></main>
+
+<footer class="foot band">
+  <div>
+    <p class="brand big"><span lang="en" dir="ltr">Sįmagination</span></p>
+    <p class="motto" lang="en" dir="ltr">live, love, write.</p>
+  </div>
+  <nav aria-label="روابط">
+    <a href="#archive">كلّ النصوص</a>
+    <a href="#about">عن المدوّنة</a>
+    <a href="https://simph0ni.wordpress.com/">المدوّنة الأصليّة على ووردبريس</a>
+  </nav>
+  <p class="small">النصوص كلّها بقلم Si، بتواريخ نشرها الأصليّة.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
