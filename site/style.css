@@ -61,7 +61,7 @@ button,input{font:inherit;color:inherit}
 
 /* rooms */
 .rooms-band{background:var(--bg2)}
-.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .room{position:relative;display:flex;flex-direction:column;min-height:420px;border-radius:18px;overflow:hidden;background:var(--bg3);isolation:isolate}
 .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.55);z-index:-2;transition:transform .6s ease}
 .room::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg3) 38%,rgba(46,34,40,.15));z-index:-1}
@@ -72,8 +72,7 @@ button,input{font:inherit;color:inherit}
 .room p{color:var(--mute);font-size:15px}
 .room ul{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line)}
 .room li{font-family:var(--serif);font-size:17px;padding-block:7px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:1060px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.rooms{grid-template-columns:minmax(0,1fr)}.room{min-height:360px}}
+@media(max-width:820px){.rooms{grid-template-columns:minmax(0,1fr)}.room{min-height:360px}}
 
 /* lines carousel */
 .lines-band{overflow:hidden}
