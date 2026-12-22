@@ -74,7 +74,7 @@ const art = `<svg class="art" viewBox="0 0 520 620" role="img" aria-label="نا�
 
 function home() {
   const p = posts[0];
-  const counts = Object.keys(ROOMS).map(k => [k, posts.filter(x => x.room === k)]);
+  const counts = Object.keys(ROOMS).map(k => [k, posts.filter(x => x.room === k || x.also.includes(k))]);
   const years = [...new Set(posts.map(x => year(x.date)))];
   const maxY = Math.max(...years.map(y => posts.filter(x => year(x.date) === y).length));
   const pick = lines.slice(0, 14);
