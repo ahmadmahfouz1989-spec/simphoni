@@ -21,7 +21,6 @@ const day = s => new Date(s + 'T00:00:00Z');
 const full = s => dFull.format(day(s));
 const short = s => dShort.format(day(s));
 const year = s => s.slice(0, 4);
-const mins = m => m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتان' : `${n(m)} ${m <= 10 ? 'دقائق' : 'دقيقة'}`;
 const store = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
 
 let posts = [], byId = {}, lines = [];
@@ -30,7 +29,7 @@ let filter = {room: 'all', q: ''};
 const plain = p => p.body.map(b => b.h.replace(/<[^>]+>/g, '')).join(' ');
 const opening = (p, len = 200) => { const t = plain(p).replace(/\s+/g, ' ').trim(); return t.length > len ? t.slice(0, len).replace(/\s\S*$/, '') + '…' : t; };
 
-const meta = p => `<div class="meta"><span class="r">${ROOMS[p.room].name}</span><time datetime="${p.date}">${full(p.date)}</time><span>${mins(p.min)}</span></div>`;
+const meta = p => `<div class="meta"><span class="r">${ROOMS[p.room].name}</span><time datetime="${p.date}">${full(p.date)}</time></div>`;
 
 const card = p => `<a class="card" href="#${p.id}">
   ${p.img ? `<div class="ph"><img src="${p.img}" alt="" loading="lazy"></div>` : `<div class="ph type">${esc(p.title)}</div>`}
@@ -133,7 +132,7 @@ function archiveList() {
   const years = [...new Set(list.map(x => year(x.date)))];
   return years.map(y => {
     const g = list.filter(x => year(x.date) === y);
-    return `<div class="ygroup" id="y${y}"><h2>${yf.format(+y)}<small>${texts(g.length)}</small></h2><div>${g.map(p => `<a class="row" href="#${p.id}"><time datetime="${p.date}">${short(p.date)}</time><span class="t">${esc(p.title)}</span><span class="m">${ROOMS[p.room].name} · ${mins(p.min)}</span></a>`).join('')}</div></div>`;
+    return `<div class="ygroup" id="y${y}"><h2>${yf.format(+y)}<small>${texts(g.length)}</small></h2><div>${g.map(p => `<a class="row" href="#${p.id}"><time datetime="${p.date}">${short(p.date)}</time><span class="t">${esc(p.title)}</span><span class="m">${ROOMS[p.room].name}</span></a>`).join('')}</div></div>`;
   }).join('');
 }
 

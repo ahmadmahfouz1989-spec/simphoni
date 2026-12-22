@@ -103,7 +103,6 @@ def main():
             "also": also_of(title),
             "img": img,
             "words": words,
-            "min": max(1, round(words / 180)),
             "lines": lines[:3],
             "comments": p.get("comment_count", 0),
             "url": p["URL"],
