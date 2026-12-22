@@ -15,6 +15,9 @@ const n = x => num.format(x);
 const yf = new Intl.NumberFormat('ar-LB-u-nu-arab', {useGrouping: false});
 const dFull = new Intl.DateTimeFormat('ar-LB-u-nu-arab', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 const dShort = new Intl.DateTimeFormat('ar-LB-u-nu-arab', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+const count = (c, [one, two, few, many]) => { const r = c % 100; return c === 1 ? one : c === 2 ? two : `${n(c)} ${r >= 3 && r <= 10 ? few : r >= 11 ? many : one}`; };
+const texts = c => c === 1 ? 'نصّ واحد' : count(c, ['نصّ', 'نصّان', 'نصوص', 'نصّاً']);
+const wordsOf = c => count(c, ['كلمة', 'كلمتان', 'كلمات', 'كلمةً']);
 const day = s => new Date(s + 'T00:00:00Z');
 const full = s => dFull.format(day(s));
 const short = s => dShort.format(day(s));
@@ -113,14 +116,14 @@ function home() {
     <div class="head"><h2>خمسُ سنواتٍ من الكتابة</h2><p>منذ ${full(posts[posts.length - 1].date)}، نصٌّ بعد نصّ.</p></div>
     <div class="years">${years.map(y => {
       const c = posts.filter(x => year(x.date) === y).length;
-      return `<a class="yr" href="#archive" data-year="${y}"><b>${yf.format(+y)}</b><div class="track"><div class="fill" style="width:${Math.max(14, c / maxY * 100)}%">${n(c)} نصّاً</div></div><span>${esc(posts.find(x => year(x.date) === y).title)}</span></a>`;
+      return `<a class="yr" href="#archive" data-year="${y}"><b>${yf.format(+y)}</b><div class="track"><div class="fill" style="width:${Math.max(14, c / maxY * 100)}%">${texts(c)}</div></div><span>${esc(posts.find(x => year(x.date) === y).title)}</span></a>`;
     }).join('')}</div>
   </div></section>`;
 }
 
 function room(k) {
   const list = posts.filter(x => x.room === k || x.also.includes(k));
-  return `<section class="band page-head"><div class="wrap"><h1>${ROOMS[k].name}</h1><p>${esc(ROOMS[k].sub)}</p><p class="count">${n(list.length)} نصّاً · ${yf.format(+year(list[list.length - 1].date))}–${yf.format(+year(list[0].date))}</p></div></section>
+  return `<section class="band page-head"><div class="wrap"><h1>${ROOMS[k].name}</h1><p>${esc(ROOMS[k].sub)}</p><p class="count">${texts(list.length)} · ${yf.format(+year(list[list.length - 1].date))}–${yf.format(+year(list[0].date))}</p></div></section>
   <section class="band"><div class="wrap cards">${list.map(card).join('')}</div></section>`;
 }
 
@@ -131,13 +134,13 @@ function archiveList() {
   const years = [...new Set(list.map(x => year(x.date)))];
   return years.map(y => {
     const g = list.filter(x => year(x.date) === y);
-    return `<div class="ygroup" id="y${y}"><h2>${yf.format(+y)}<small>${n(g.length)} نصّاً</small></h2><div>${g.map(p => `<a class="row" href="#${p.id}"><time datetime="${p.date}">${short(p.date)}</time><span class="t">${esc(p.title)}</span><span class="m">${ROOMS[p.room].name} · ${mins(p.min)}</span></a>`).join('')}</div></div>`;
+    return `<div class="ygroup" id="y${y}"><h2>${yf.format(+y)}<small>${texts(g.length)}</small></h2><div>${g.map(p => `<a class="row" href="#${p.id}"><time datetime="${p.date}">${short(p.date)}</time><span class="t">${esc(p.title)}</span><span class="m">${ROOMS[p.room].name} · ${mins(p.min)}</span></a>`).join('')}</div></div>`;
   }).join('');
 }
 
 function archive() {
   const chips = [['all', 'الكلّ'], ...Object.entries(ROOMS).map(([k, v]) => [k, v.name])];
-  return `<section class="band page-head"><div class="wrap"><h1>الأرشيف</h1><p>كلّ النصوص بتواريخ نشرها، من الأحدث إلى الأقدم.</p><p class="count">${n(posts.length)} نصّاً · ${n(posts.reduce((a, p) => a + p.words, 0))} كلمة</p></div></section>
+  return `<section class="band page-head"><div class="wrap"><h1>الأرشيف</h1><p>كلّ النصوص بتواريخ نشرها، من الأحدث إلى الأقدم.</p><p class="count">${texts(posts.length)} · ${wordsOf(posts.reduce((a, p) => a + p.words, 0))}</p></div></section>
   <section class="band"><div class="wrap">
     <div class="tools">${chips.map(([k, v]) => `<button type="button" class="chip" data-room="${k}" aria-pressed="${filter.room === k}">${v}</button>`).join('')}
       <input class="search" id="q" type="search" placeholder="ابحث في العناوين والنصوص…" value="${esc(filter.q)}" aria-label="بحث"></div>
