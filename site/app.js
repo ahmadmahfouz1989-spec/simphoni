@@ -163,32 +163,12 @@ function read(p) {
     <div class="cards">${posts.filter(x => x.room === p.room && x !== p).slice(0, 3).map(card).join('')}</div></div></section>`;
 }
 
-function about() {
-  const words = posts.reduce((a, p) => a + p.words, 0);
-  const first = posts[posts.length - 1], last = posts[0];
-  return `<section class="band page-head"><div class="wrap"><h1>عن المدوّنة</h1><p lang="en" dir="ltr" class="motto" style="text-align:right">live, love, write.</p></div></section>
-  <section class="band"><div class="about">
-    <div class="prose">
-      <p><span lang="en" dir="ltr">Sįmagination</span> مدوّنة نصوصٍ نثريّة قصيرة بالعربيّة، يكتبها Si منذ ${full(first.date)}.</p>
-      <p>أغلبها رسائل إلى مخاطَبٍ لا اسم له، «عزيزي»، تكتب عن الفقد والتعب والحرب والأم والوحدة، بلغةٍ تقترب من الشعر وتستعير أحياناً سطراً بالمحكيّة.</p>
-      <p>«أكتبُ كي لا يفترس الزهايمر عقلي… أكتبُ لأنّني لا أُجيدُ الصّراخ».</p>
-    </div>
-    <div class="facts">
-      <div class="fact"><b>${n(posts.length)}</b><span>نصّاً منشوراً</span></div>
-      <div class="fact"><b>${n(words)}</b><span>كلمة</span></div>
-      <div class="fact"><b>${yf.format(+year(first.date))}</b><span>أوّل نصّ: «${esc(first.title)}»</span></div>
-      <div class="fact"><b>${yf.format(+year(last.date))}</b><span>أحدث نصّ: «${esc(last.title)}»</span></div>
-    </div>
-  </div></section>`;
-}
-
 function route() {
   const h = location.hash.slice(1) || 'home';
   let html, title = 'Sįmagination';
   if (byId[h]) { html = read(byId[h]); title = byId[h].title + ' — Sįmagination'; }
   else if (ROOMS[h]) { html = room(h); title = ROOMS[h].name + ' — Sįmagination'; }
   else if (h === 'archive') { html = archive(); title = 'الأرشيف — Sįmagination'; }
-  else if (h === 'about') { html = about(); title = 'عن المدوّنة — Sįmagination'; }
   else html = home();
   app.innerHTML = html;
   document.title = title;
